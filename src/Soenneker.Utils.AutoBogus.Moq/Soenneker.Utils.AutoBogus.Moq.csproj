@@ -47,6 +47,6 @@
 
     <ItemGroup>
         <PackageReference Include="Moq" Version="4.21.0" />
-        <PackageReference Include="Soenneker.Utils.AutoBogus" Version="11.0.1042" />
+        <PackageReference Include="Soenneker.Utils.AutoBogus" Version="11.0.1043" />
     </ItemGroup>
 </Project>
