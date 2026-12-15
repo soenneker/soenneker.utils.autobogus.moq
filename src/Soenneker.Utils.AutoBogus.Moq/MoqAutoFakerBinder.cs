@@ -20,6 +20,8 @@ public class MoqAutoFakerBinder : AutoFakerBinder
     /// <param name="context">The context.</param>
     /// <param name="cachedType">The cached type.</param>
     /// <returns>The result of the operation.</returns>
+    [System.Diagnostics.CodeAnalysis.RequiresDynamicCode("Creating runtime proxies requires dynamic code and preserved constructor and method metadata.")]
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("Creating runtime proxies requires dynamic code and preserved constructor and method metadata.")]
     public override TType? CreateInstance<TType>(AutoFakerContext context, CachedType cachedType) where TType : default
     {
         if (cachedType.IsInterface || cachedType.IsAbstract)
@@ -32,7 +34,7 @@ public class MoqAutoFakerBinder : AutoFakerBinder
 
             CachedMethod? ofGenericMethod = _ofMethod!.MakeCachedGenericMethod(cachedType);
 
-            return (TType)ofGenericMethod!.Invoke(null, []);
+            return (TType?)ofGenericMethod!.Invoke(null!, []);
         }
 
         return base.CreateInstance<TType>(context, cachedType);
